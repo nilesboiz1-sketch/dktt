@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For My Love ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #canvas-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .message {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: white;
+      text-shadow: 0 0 20px rgba(255,255,255,0.9);
+      animation: fadeIn 3s ease forwards;
+    }
+
+    .message h1 {
+      font-size: 6rem;
+      margin: 0;
+      letter-spacing: 10px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .message p {
+      font-size: 1.4rem;
+      max-width: 650px;
+      margin: 20px auto;
+      opacity: 0;
+      animation: typing 5s steps(50, end) forwards 2s;
+      white-space: pre-line;
+      background: rgba(255,255,255,0.15);
+      padding: 15px;
+      border-radius: 15px;
+    }
+
+    .surprise-btn {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      border: none;
+      border-radius: 30px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .surprise-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .hidden-message {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      opacity: 0;
+      transition: opacity 2s;
+      color: #fff9e6;
+      text-shadow: 0 0 20px #fff;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes typing {
+      from { opacity: 1; width: 0; }
+      to { opacity: 1; width: 100%; }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: floatUp 8s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+    }
+
+    audio {
+      display: none; /* hide music controls */
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Background Music (replace link with Kinna Sona mp3 if available) -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="message">
+    <h1>M</h1> <!-- M for Mahi -->
+    <p>
+      Mahi, I choose you because you make my world brighter,  
+      my heart warmer, and my soul happier.  
+      You are my forever. ❤️
+    </p>
+
+    <button class="surprise-btn" onclick="showSurprise()">Click for Surprise 💖</button>
+    <div id="surprise" class="hidden-message">Mahi, I will always choose you, in every lifetime. 💕</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script>
+    // Setup scene
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({alpha:true, antialias:true});
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+    // Heart shape
+    const x = 0, y = 0;
+    const heartShape = new THREE.Shape();
+    heartShape.moveTo(x + 5, y + 5);
+    heartShape.bezierCurveTo(x + 5, y + 5, x + 4, y, x, y);
+    heartShape.bezierCurveTo(x - 6, y, x - 6, y + 7, x - 6, y + 7);
+    heartShape.bezierCurveTo(x - 6, y + 11, x - 3, y + 15.4, x + 5, y + 19);
+    heartShape.bezierCurveTo(x + 13, y + 15.4, x + 16, y + 11, x + 16, y + 7);
+    heartShape.bezierCurveTo(x + 16, y + 7, x + 16, y, x + 10, y);
+    heartShape.bezierCurveTo(x + 7, y, x + 5, y + 5, x + 5, y + 5);
+
+    const geometry = new THREE.ExtrudeGeometry(heartShape, { depth: 2, bevelEnabled: true, bevelSegments: 2, steps: 2, bevelSize: 1, bevelThickness: 1 });
+    const material = new THREE.MeshPhongMaterial({ color: 0xff4b6e, shininess: 120 });
+    const heart = new THREE.Mesh(geometry, material);
+    scene.add(heart);
+
+    camera.position.z = 30;
+
+    // Light
+    const light = new THREE.PointLight(0xffffff, 2, 100);
+    light.position.set(10, 20, 20);
+    scene.add(light);
+
+    // Animate
+    function animate() {
+      requestAnimationFrame(animate);
+      heart.rotation.y += 0.01;
+      heart.rotation.x += 0.005;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Floating hearts background
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 800);
+
+    // Surprise message
+    function showSurprise() {
+      document.getElementById("surprise").style.opacity = "1";
+    }
+  </script>
+</body>
+</html>
